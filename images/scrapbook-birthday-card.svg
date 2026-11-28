@@ -1,75 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">A scrapbook birthday card for Azee</title>
-  <desc id="desc">A handmade black paper friendship scrapbook spread with kraft paper, white ink doodles, and a Friends Forever message.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Aamna and Rimzy's best-friend birthday scrapbook</title>
+  <desc id="desc">A handmade birthday scrapbook for Aamna from Rimzy, with four favorite photos, a layered pop-up heart, and a personal friendship note.</desc>
   <defs>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".42"/>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#254e59"/>
+      <stop offset=".52" stop-color="#183640"/>
+      <stop offset="1" stop-color="#4d3447"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#d88c74"/><stop offset=".5" stop-color="#f1c985"/><stop offset="1" stop-color="#d88c74"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f08b91"/><stop offset="1" stop-color="#bd566c"/>
+    </linearGradient>
+    <pattern id="papergrain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#f4e8d6"/>
+      <path d="M1 4h3m8 7h4M5 16h2" stroke="#c7aa83" stroke-opacity=".28" stroke-width="1"/>
+      <circle cx="14" cy="3" r=".7" fill="#a77b61" opacity=".22"/>
+    </pattern>
+    <pattern id="covergrain" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="url(#cover)"/>
+      <circle cx="4" cy="6" r=".8" fill="#fff" opacity=".09"/>
+      <circle cx="17" cy="16" r=".7" fill="#f2d89f" opacity=".12"/>
+    </pattern>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#10121b" flood-opacity=".34"/>
     </filter>
-    <pattern id="paper" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#bd8551"/>
-      <path d="M0 4L14 1M-2 13L8 10" stroke="#d9a572" stroke-opacity=".24" stroke-width="2"/>
-    </pattern>
-    <pattern id="blackPaper" width="18" height="18" patternUnits="userSpaceOnUse">
-      <rect width="18" height="18" fill="#17171a"/>
-      <circle cx="3" cy="5" r=".8" fill="#fff" opacity=".08"/><circle cx="14" cy="13" r=".7" fill="#fff" opacity=".07"/>
-    </pattern>
   </defs>
-  <rect width="1200" height="760" rx="22" fill="#d8d2c5"/>
-  <path d="M40 76C160 35 270 70 380 42M875 54c110-32 185-18 280 20" fill="none" stroke="#b29b72" stroke-width="5" opacity=".4"/>
-  <rect x="28" y="32" width="1144" height="690" rx="10" fill="#09090b" filter="url(#shadow)"/>
-  <rect x="45" y="48" width="1110" height="658" rx="5" fill="url(#blackPaper)"/>
-  <path d="M600 48v658" stroke="#393238" stroke-width="3"/>
 
-  <g transform="translate(78 130) rotate(-4)" filter="url(#shadow)">
-    <path d="M0 0h330l-10 458H-7z" fill="url(#paper)"/>
-    <path d="M15 35h210v168H15z" fill="#28252a" stroke="#eee5d8" stroke-width="3" stroke-dasharray="7 7"/>
-    <rect x="101" y="35" width="34" height="168" fill="#cbd0d0" opacity=".9"/>
-    <rect x="15" y="101" width="210" height="34" fill="#d5d7d6" opacity=".9"/>
-    <path d="M120 90c-39-45-77 17 0 68 77-51 39-113 0-68z" fill="#ae6c51" stroke="#f6d1ae" stroke-width="4"/>
-    <path d="M32 235c38 14 74 17 110 8 42-11 72-10 116 12M32 264c42 13 92 19 154 5 28-6 47-3 73 8M32 298c51 15 100 11 159 1 28-5 52 0 70 8M32 333c46 12 98 12 141 2 31-8 54-5 86 9" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
-    <text x="30" y="390" fill="#fff" font-size="22" font-family="cursive" transform="rotate(-2 30 390)">For Azee, with all</text>
-    <text x="30" y="420" fill="#fff" font-size="22" font-family="cursive">the little moments</text>
-    <path d="M250 282l25 22 42-62" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M250 350q28-32 54 0-27 27-54 0z" fill="none" stroke="#fff" stroke-width="3"/>
-    <path d="M42 446q20-24 40 0-20 20-40 0z" fill="none" stroke="#fff" stroke-width="3"/>
-  </g>
+  <rect width="1200" height="900" rx="34" fill="#dfc9aa"/>
+  <rect x="15" y="15" width="1170" height="870" rx="30" fill="url(#papergrain)"/>
+  <rect x="34" y="34" width="1132" height="832" rx="24" fill="#fbf2e5" stroke="#c7a46d" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="822" rx="19" fill="url(#covergrain)"/>
+  <rect x="62" y="62" width="1076" height="796" rx="14" fill="none" stroke="#e9c987" stroke-opacity=".75" stroke-width="2" stroke-dasharray="3 9"/>
 
-  <g transform="translate(670 98) rotate(3)">
-    <text x="0" y="0" fill="#fff" font-size="78" font-family="cursive" font-style="italic" font-weight="bold">Friends</text>
-    <text x="40" y="78" fill="#fff" font-size="78" font-family="cursive" font-style="italic" font-weight="bold">Forever</text>
-    <path d="M25 94q116 23 250-3" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M280 20q18-38 35 0 29-16 22 15-12 33-29 47-19-16-28-45-7-28 20-17z" fill="none" stroke="#e6a96f" stroke-width="4"/>
+  <path d="M78 207H1122" stroke="url(#ribbon)" stroke-width="3"/>
+  <path d="M82 210l22-12v24zM1118 210l-22-12v24z" fill="#d88c74"/>
+  <text x="600" y="101" text-anchor="middle" fill="#f1c985" font-family="Georgia,serif" font-size="19" letter-spacing="6">A LITTLE BOOK OF US</text>
+  <text x="600" y="163" text-anchor="middle" fill="#fff5e3" font-family="Georgia,serif" font-size="53" font-weight="bold">Happy Birthday, Aamna!</text>
+  <text x="600" y="192" text-anchor="middle" fill="#cfe7df" font-family="Georgia,serif" font-size="18" font-style="italic" letter-spacing="1.5">To my favorite person and forever best friend</text>
+
+  <g filter="url(#lift)" transform="rotate(-3 211 421)">
+    <rect x="72" y="246" width="278" height="374" rx="4" fill="#fff8eb"/>
+    <rect x="84" y="258" width="254" height="299" fill="#d5b58c"/>
+    <rect x="92" y="266" width="238" height="283" fill="none" stroke="#fff7e8" stroke-width="2"/>
+    <text x="211" y="585" text-anchor="middle" fill="#42656a" font-family="Georgia,serif" font-size="18" font-style="italic">A favorite little memory</text>
+    <path d="M146 246h82l-8 20h-66z" fill="#f4d18c" opacity=".9"/>
+    <path d="M87 573h34m170 0h34" stroke="#d88c74" stroke-width="2" stroke-linecap="round"/>
   </g>
 
-  <g transform="translate(650 270) rotate(-5)" filter="url(#shadow)">
-    <path d="M0 25L30 0h305l24 25-22 235H22z" fill="url(#paper)"/>
-    <text x="37" y="82" fill="#fff" font-size="25" font-family="cursive">Together we make</text>
-    <text x="37" y="119" fill="#fff" font-size="25" font-family="cursive">the good times better</text>
-    <text x="37" y="156" fill="#fff" font-size="25" font-family="cursive">and the hard times easier.</text>
-    <path d="M250 188c-26-33-59 13 0 58 59-45 26-91 0-58z" fill="none" stroke="#fff" stroke-width="4"/>
+  <g filter="url(#lift)" transform="rotate(3 989 421)">
+    <rect x="850" y="246" width="278" height="374" rx="4" fill="#fff8eb"/>
+    <rect x="862" y="258" width="254" height="299" fill="#d5b58c"/>
+    <rect x="870" y="266" width="238" height="283" fill="none" stroke="#fff7e8" stroke-width="2"/>
+    <text x="989" y="585" text-anchor="middle" fill="#42656a" font-family="Georgia,serif" font-size="18" font-style="italic">Always on your team</text>
+    <path d="M927 246h82l-8 20h-66z" fill="#e9a6a0" opacity=".92"/>
+    <path d="M865 573h34m170 0h34" stroke="#d88c74" stroke-width="2" stroke-linecap="round"/>
   </g>
 
-  <g transform="translate(790 525) rotate(6)" filter="url(#shadow)">
-    <rect width="220" height="130" fill="#f0e7d8"/>
-    <rect x="14" y="14" width="192" height="88" fill="#b7a28c"/>
-    <circle cx="78" cy="52" r="24" fill="#302d37"/><circle cx="132" cy="52" r="24" fill="#302d37"/>
-    <path d="M53 86q53 27 106 0" fill="none" stroke="#302d37" stroke-width="7"/>
-    <text x="34" y="119" fill="#514238" font-size="16" font-family="cursive">our kind of magic</text>
+  <g filter="url(#lift)">
+    <path d="M600 293c-39-61-137-48-151 30-17 94 91 173 151 213 60-40 168-119 151-213-14-78-112-91-151-30z" fill="#102d37" stroke="#f2cc82" stroke-width="11" stroke-linejoin="round" transform="translate(0 11)"/>
+    <path d="M600 293c-39-61-137-48-151 30-17 94 91 173 151 213 60-40 168-119 151-213-14-78-112-91-151-30z" fill="url(#heart)" stroke="#fff0cf" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M486 343c10-35 42-51 73-36" fill="none" stroke="#ffd6c9" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+    <text x="600" y="380" text-anchor="middle" fill="#fff8ed" font-family="Georgia,serif" font-size="24" font-style="italic">A + R</text>
+    <path d="M530 398h140" stroke="#f7d8a0" stroke-opacity=".8" stroke-width="2"/>
+    <text x="600" y="435" text-anchor="middle" fill="#fff8ed" font-family="Georgia,serif" font-size="25" font-weight="bold">BESTIES</text>
+    <text x="600" y="464" text-anchor="middle" fill="#ffe3c3" font-family="Georgia,serif" font-size="16" letter-spacing="2">FOR LIFE</text>
+    <path d="M583 482q17 19 34 0" fill="none" stroke="#fff0cf" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-  <g fill="none" stroke="#fff" stroke-width="3" opacity=".9">
-    <path d="M492 138l8 20 21 2-16 14 5 21-18-11-19 11 6-21-16-14 21-2z"/>
-    <path d="M480 560q32-55 64 0-32 39-64 0zM512 505v110"/>
-    <path d="M1020 165q25-28 50 0-25 26-50 0z"/>
-    <path d="M1040 550q18-30 36 0-18 18-36 0z"/>
-    <path d="M380 600l25-25m-12 25-25-25"/>
+  <g filter="url(#lift)">
+    <rect x="245" y="650" width="180" height="180" rx="3" fill="#fff8eb"/>
+    <rect x="255" y="660" width="160" height="140" fill="#d5b58c"/>
+    <rect x="255" y="660" width="160" height="140" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="335" y="821" text-anchor="middle" fill="#42656a" font-family="Georgia,serif" font-size="13" font-style="italic">JUST US</text>
+    <path d="M278 650h54l-4 12h-46z" fill="#f4d18c"/>
+
+    <rect x="755" y="650" width="180" height="180" rx="3" fill="#fff8eb"/>
+    <rect x="765" y="660" width="160" height="140" fill="#d5b58c"/>
+    <rect x="765" y="660" width="160" height="140" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="845" y="821" text-anchor="middle" fill="#42656a" font-family="Georgia,serif" font-size="13" font-style="italic">BESTIE DAYS</text>
+    <path d="M788 650h54l-4 12h-46z" fill="#e9a6a0"/>
+
+    <path d="M430 650h320v180H430z" fill="url(#papergrain)" stroke="#d7b986" stroke-width="2"/>
+    <path d="M448 669h284" fill="none" stroke="#df9b84" stroke-width="2" stroke-dasharray="4 8"/>
+    <text x="590" y="693" text-anchor="middle" fill="#a45162" font-family="Georgia,serif" font-size="20" font-weight="bold">Aamna,</text>
+    <text x="590" y="717" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">Thank you for every laugh,</text>
+    <text x="590" y="739" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">every adventure, big or small.</text>
+    <text x="590" y="761" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">Life is brighter with you in it.</text>
+    <text x="590" y="796" text-anchor="middle" fill="#a45162" font-family="Georgia,serif" font-size="18" font-style="italic">Love, Rimzy</text>
   </g>
-  <g fill="#fff" font-family="cursive" font-size="22">
-    <text x="360" y="105">made with friendship</text>
-    <text x="390" y="670">Happy Birthday, Azeeka</text>
-    <text x="790" y="690">To Azee — keep being you.</text>
+
+  <g fill="none" stroke="#f2cc82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M395 282l8 18 20 2-15 12 5 19-18-10-17 10 5-19-15-12 20-2z"/>
+    <path d="M805 282l7 16 18 2-14 11 4 17-15-9-15 9 5-17-14-11 18-2z"/>
+    <path d="M414 495q20-27 40 0-20 24-40 0zM434 479v34"/>
+    <path d="M746 495q20-27 40 0-20 24-40 0zM766 479v34"/>
+    <path d="M590 248q10-18 20 0-10 14-20 0zM600 237v22"/>
+    <path d="M588 585q12-19 24 0-12 15-24 0zM600 573v24"/>
   </g>
-  <path d="M1030 0c-15 80-8 145 30 190" fill="none" stroke="#754c39" stroke-width="12"/>
-  <path d="M1015 0c-12 64-10 114 23 170" fill="none" stroke="#c6a05b" stroke-width="3"/>
-  <path d="M1024 168q20 30 43 0-20 62-43 0z" fill="#79513d"/>
+
+  <g fill="#f3d9a6">
+    <circle cx="421" cy="372" r="4"/><circle cx="779" cy="372" r="4"/>
+    <circle cx="388" cy="445" r="3"/><circle cx="812" cy="445" r="3"/>
+    <circle cx="600" cy="274" r="3"/><circle cx="600" cy="611" r="3"/>
+  </g>
+  <text x="600" y="850" text-anchor="middle" fill="#f7e9d1" font-family="Georgia,serif" font-size="14" letter-spacing="4">MADE WITH LOVE BY RIMZY</text>
 </svg>

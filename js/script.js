@@ -144,8 +144,9 @@ function createBalloons() {
     balloon.style.left = `${Math.random() * 90 + 4}%`;
     balloon.style.background = `linear-gradient(135deg, rgba(255,255,255,0.8), ${palette.color})`;
     balloon.dataset.palette = JSON.stringify(palette);
-    balloon.style.animationDelay = `${Math.random() * 9}s`;
-    balloon.style.animationDuration = `${18 + Math.random() * 10}s`;
+    const balloonDuration = 18 + Math.random() * 10;
+    balloon.style.animationDelay = `${-balloonDuration * (0.45 + Math.random() * 0.35)}s`;
+    balloon.style.animationDuration = `${balloonDuration}s`;
     balloon.addEventListener('pointerdown', (event) => popFloatingDecoration(balloon, event));
     container.appendChild(balloon);
   }
@@ -158,8 +159,9 @@ function createBalloons() {
     heart.style.setProperty('--heart-color', palette.color);
     heart.dataset.palette = JSON.stringify(palette);
     heart.style.setProperty('--heart-size', `${Math.random() * 13 + 15}px`);
-    heart.style.animationDelay = `${Math.random() * 8}s`;
-    heart.style.animationDuration = `${14 + Math.random() * 8}s`;
+    const heartDuration = 14 + Math.random() * 8;
+    heart.style.animationDelay = `${-heartDuration * (0.35 + Math.random() * 0.45)}s`;
+    heart.style.animationDuration = `${heartDuration}s`;
     container.appendChild(heart);
   }
 }
@@ -233,7 +235,10 @@ function createConfettiBurst(x = window.innerWidth / 2, y = window.innerHeight /
 }
 
 function addRevealAnimations() {
-  const revealItems = document.querySelectorAll('.photo-card, .quote-card, .glass-card');
+  const revealSelector = window.matchMedia('(max-width: 1200px)').matches
+    ? '.quote-card, .glass-card'
+    : '.photo-card, .quote-card, .glass-card';
+  const revealItems = document.querySelectorAll(revealSelector);
   if (!('IntersectionObserver' in window)) {
     revealItems.forEach((item) => {
       item.style.opacity = '1'; item.style.transform = 'none';
@@ -315,6 +320,8 @@ function initCakeReveal() {
 
 function initGallery() {
   const cards = document.querySelectorAll('.photo-card');
+  const gallery = document.querySelector('.memory-grid');
+  const cylinder = document.querySelector('.memory-cylinder');
   const lightbox = document.querySelector('.lightbox');
   const lightboxImage = document.querySelector('.lightbox-image');
   const lightboxCaption = document.querySelector('.lightbox-caption');
@@ -323,15 +330,112 @@ function initGallery() {
   const playButton = document.querySelector('[data-play-gallery]');
   let showcaseTimer = null;
 
-  if (!lightbox) return;
+  if (!lightbox || !gallery || !cylinder) return;
+
+  const mobileGallery = window.matchMedia('(max-width: 760px)');
+  const desktopGallery = window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+  const isDesktopCarousel = () => desktopGallery.matches;
+  const previousButton = gallery.querySelector('[data-gallery-previous]');
+  const nextButton = gallery.querySelector('[data-gallery-next]');
+  let activeMemory = 0;
+  let touchStartX = null;
+  let suppressSwipeClick = false;
+  let suppressClickTimer = null;
+
+  const updateGallery = () => {
+    const desktopCarousel = isDesktopCarousel();
+    gallery.classList.toggle('is-desktop-carousel', desktopCarousel);
+    cards.forEach((card, index) => {
+      if (mobileGallery.matches) {
+        card.style.removeProperty('transform');
+        card.style.removeProperty('transition');
+        card.style.removeProperty('opacity');
+      }
+      card.style.removeProperty('--cylinder-angle');
+      cards.forEach((card) => {
+        const image = card.querySelector('img');
+        if (!image) return;
+        const setImageAspectRatio = () => {
+          if (!image.naturalWidth || !image.naturalHeight) return;
+          const sourceRatio = image.naturalWidth / image.naturalHeight;
+          const frameRatio = Math.max(0.42, Math.min(1.8, sourceRatio));
+          image.style.setProperty('--memory-image-ratio', frameRatio.toFixed(3));
+        };
+        if (image.complete) setImageAspectRatio();
+        else image.addEventListener('load', setImageAspectRatio, { once: true });
+      });
+      const inactive = (mobileGallery.matches || desktopCarousel) && index !== activeMemory;
+      card.classList.toggle('is-cylinder-active', index === activeMemory);
+      card.inert = inactive;
+      card.setAttribute('aria-hidden', String(inactive));
+    });
+  };
+
+  const turnGallery = (direction) => {
+    gallery.style.setProperty('--swipe-offset', `${direction * 64}px`);
+    gallery.style.setProperty('--swipe-tilt', `${direction * 8}deg`);
+    gallery.style.setProperty('--swipe-counter-tilt', `${direction * -3}deg`);
+    activeMemory = (activeMemory + direction + cards.length) % cards.length;
+    updateGallery();
+  };
+
+  updateGallery();
+  mobileGallery.addEventListener('change', updateGallery);
+  desktopGallery.addEventListener('change', updateGallery);
+
+  previousButton?.addEventListener('click', () => turnGallery(-1));
+  nextButton?.addEventListener('click', () => turnGallery(1));
+
+  document.addEventListener('keydown', (event) => {
+    if (!isDesktopCarousel() || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    if (lightbox.classList.contains('open')) return;
+    const target = event.target;
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest('button, a, input, textarea, select'))) return;
+    event.preventDefault();
+    turnGallery(event.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  gallery.addEventListener('touchstart', (event) => {
+    if (!mobileGallery.matches || event.changedTouches.length === 0) return;
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  gallery.addEventListener('touchend', (event) => {
+    if (!mobileGallery.matches || touchStartX === null || event.changedTouches.length === 0) return;
+    const swipeDistance = touchStartX - event.changedTouches[0].clientX;
+    touchStartX = null;
+    if (Math.abs(swipeDistance) < 35) return;
+    turnGallery(swipeDistance > 0 ? 1 : -1);
+    suppressSwipeClick = true;
+    clearTimeout(suppressClickTimer);
+    suppressClickTimer = setTimeout(() => { suppressSwipeClick = false; }, 500);
+  }, { passive: true });
+
+  gallery.addEventListener('click', (event) => {
+    if (!suppressSwipeClick) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressSwipeClick = false;
+    clearTimeout(suppressClickTimer);
+  }, true);
+
+  gallery.addEventListener('keydown', (event) => {
+    if (!mobileGallery.matches || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    turnGallery(event.key === 'ArrowRight' ? 1 : -1);
+    cards[activeMemory].focus();
+  });
 
   const openMemory = (index) => {
+      activeMemory = index;
+      updateGallery();
       const card = cards[index];
       const image = card.querySelector('img');
       const caption = card.querySelector('figcaption');
       if (image && lightboxImage) {
         lightboxImage.src = image.src;
         lightboxImage.alt = image.alt;
+        lightboxImage.style.setProperty('--memory-image-ratio', image.style.getPropertyValue('--memory-image-ratio') || '4 / 3');
       }
       if (lightboxCaption) {
         if (caption) {
@@ -382,6 +486,22 @@ function initGallery() {
       lightbox.classList.remove('open');
     }
   });
+
+  lightbox.addEventListener('touchstart', (event) => {
+    if (event.changedTouches.length > 0) touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', (event) => {
+    if (!mobileGallery.matches || touchStartX === null || event.changedTouches.length === 0) return;
+    const swipeDistance = touchStartX - event.changedTouches[0].clientX;
+    touchStartX = null;
+    if (Math.abs(swipeDistance) >= 35) {
+      clearInterval(showcaseTimer);
+      showcaseTimer = null;
+      turnGallery(swipeDistance > 0 ? 1 : -1);
+      openMemory(activeMemory);
+    }
+  }, { passive: true });
 }
 
 function initCards() {
@@ -583,7 +703,7 @@ function updatePersonalizedText() {
 
   const finalNote = document.querySelector('[data-personal-note]');
   if (finalNote) {
-    finalNote.textContent = `To ${birthdayPerson.nickname}, you are one of the most wonderful people I know.`;
+    finalNote.textContent = `To ${birthdayPerson.name}, thank you for every laugh, every little adventure, and always being there. Life is brighter with you in it. Love, Rimzy.`;
   }
 }
 
