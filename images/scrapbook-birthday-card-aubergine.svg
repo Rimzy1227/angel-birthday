@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Aamna and Rimzy's constellation birthday card</title>
+  <desc id="desc">A midnight-purple friendship card with circular photos, a glowing orbit medallion, and a handwritten note.</desc>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="80%">
+      <stop stop-color="#3d293b"/>
+      <stop offset=".58" stop-color="#262229"/>
+      <stop offset="1" stop-color="#1a171c"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="35%" cy="28%" r="75%">
+      <stop stop-color="#786080"/>
+      <stop offset=".68" stop-color="#3d293b"/>
+      <stop offset="1" stop-color="#262229"/>
+    </radialGradient>
+    <pattern id="stars" width="72" height="72" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="12" r="1.5" fill="#ead6ee" opacity=".7"/>
+      <circle cx="53" cy="38" r="1" fill="#d2b6dc" opacity=".55"/>
+      <path d="M34 61v8m-4-4h8" stroke="#d2b6dc" stroke-opacity=".35"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" rx="34" fill="#d9c8df"/>
+  <rect x="14" y="14" width="1172" height="872" rx="30" fill="#eee5ef"/>
+  <rect x="38" y="38" width="1124" height="824" rx="26" fill="url(#sky)" stroke="#b7a0c1" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="804" rx="22" fill="url(#stars)" opacity=".8"/>
+  <rect x="62" y="62" width="1076" height="776" rx="18" fill="none" stroke="#b7a0c1" stroke-opacity=".58" stroke-width="2"/>
+
+  <text x="600" y="99" text-anchor="middle" fill="#d8c4df" font-family="Georgia,serif" font-size="17" letter-spacing="5">A CELEBRATION OF OUR FRIENDSHIP</text>
+  <text x="600" y="158" text-anchor="middle" fill="#fff5e3" font-family="Georgia,serif" font-size="50" font-weight="bold">Happy Birthday, Aamna!</text>
+  <text x="600" y="192" text-anchor="middle" fill="#d9c8df" font-family="Georgia,serif" font-size="17" font-style="italic">Some people feel like home, wherever you are.</text>
+  <path d="M112 218H1088" stroke="#a68a9c" stroke-opacity=".75" stroke-width="2" stroke-dasharray="2 12"/>
+
+  <g fill="none" stroke="#b7a0c1" stroke-width="2" opacity=".75">
+    <path d="M120 275l35 28 31-20 23 38M1080 275l-35 28-31-20-23 38"/>
+    <path d="M115 585l32-25 34 28 24-25M1085 585l-32-25-34 28-24-25"/>
+  </g>
+  <g fill="#e9d8ec">
+    <circle cx="120" cy="275" r="4"/><circle cx="155" cy="303" r="3"/><circle cx="186" cy="283" r="4"/><circle cx="209" cy="321" r="3"/>
+    <circle cx="1080" cy="275" r="4"/><circle cx="1045" cy="303" r="3"/><circle cx="1014" cy="283" r="4"/><circle cx="991" cy="321" r="3"/>
+    <circle cx="115" cy="585" r="3"/><circle cx="147" cy="560" r="4"/><circle cx="181" cy="588" r="3"/>
+    <circle cx="1085" cy="585" r="3"/><circle cx="1053" cy="560" r="4"/><circle cx="1019" cy="588" r="3"/>
+  </g>
+
+  <circle cx="300" cy="476" r="148" fill="#262229" stroke="#d9c8df" stroke-width="3"/>
+  <circle cx="300" cy="476" r="137" fill="none" stroke="#8f7699" stroke-width="2" stroke-dasharray="3 7"/>
+  <circle cx="910" cy="366" r="148" fill="#262229" stroke="#d9c8df" stroke-width="3"/>
+  <circle cx="910" cy="366" r="137" fill="none" stroke="#8f7699" stroke-width="2" stroke-dasharray="3 7"/>
+
+  <g fill="none" stroke="#c3a9cc" opacity=".85">
+    <ellipse cx="580" cy="420" rx="160" ry="82" stroke-width="3" transform="rotate(-24 580 420)"/>
+    <ellipse cx="580" cy="420" rx="152" ry="74" stroke-width="1" transform="rotate(-24 580 420)"/>
+  </g>
+  <circle cx="580" cy="420" r="124" fill="#a68a9c" opacity=".16" filter="url(#glow)"/>
+  <circle cx="580" cy="420" r="112" fill="url(#moon)" stroke="#d9c8df" stroke-width="4"/>
+  <path d="M530 360c15-20 34-28 58-28" fill="none" stroke="#f3e7f4" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <text x="580" y="387" text-anchor="middle" fill="#fff4e8" font-family="'Segoe Script','Lucida Handwriting',cursive" font-size="30" font-style="italic">Aamna</text>
+  <text x="580" y="423" text-anchor="middle" fill="#e5cde8" font-family="Georgia,serif" font-size="21">&amp;</text>
+  <text x="580" y="456" text-anchor="middle" fill="#fff4e8" font-family="'Segoe Script','Lucida Handwriting',cursive" font-size="29" font-style="italic">Rimzy</text>
+  <path d="M520 474h120" stroke="#d9c8df" stroke-opacity=".8"/>
+  <text x="580" y="494" text-anchor="middle" fill="#e7d4eb" font-family="Georgia,serif" font-size="11" letter-spacing="1.5">BEST FRIENDS</text>
+  <text x="580" y="512" text-anchor="middle" fill="#e7d4eb" font-family="Georgia,serif" font-size="11" letter-spacing="2">ALWAYS</text>
+  <circle cx="432" cy="476" r="6" fill="#f1d89d"/>
+  <circle cx="760" cy="366" r="6" fill="#f1d89d"/>
+
+  <g>
+    <rect x="70" y="650" width="180" height="180" rx="24" fill="#e9ddec" stroke="#b7a0c1" stroke-width="3"/>
+    <rect x="80" y="660" width="160" height="140" rx="16" fill="#262229"/>
+    <text x="160" y="821" text-anchor="middle" fill="#503e59" font-family="Georgia,serif" font-size="13" font-style="italic">A LITTLE SPARK</text>
+    <path d="M111 650h60" stroke="#d9c8df" stroke-width="4" stroke-linecap="round"/>
+
+    <rect x="950" y="650" width="180" height="180" rx="24" fill="#e9ddec" stroke="#b7a0c1" stroke-width="3"/>
+    <rect x="960" y="660" width="160" height="140" rx="16" fill="#262229"/>
+    <text x="1040" y="821" text-anchor="middle" fill="#503e59" font-family="Georgia,serif" font-size="13" font-style="italic">MY CONSTANT</text>
+    <path d="M981 650h60" stroke="#d9c8df" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M430 650h320v180H430z" fill="#f1e8ed" stroke="#b7a0c1" stroke-width="3"/>
+    <path d="M448 669h284" fill="none" stroke="#a68a9c" stroke-width="2" stroke-dasharray="2 7"/>
+    <text x="590" y="693" text-anchor="middle" fill="#734f69" font-family="Georgia,serif" font-size="20" font-weight="bold">Aamna,</text>
+    <text x="590" y="717" text-anchor="middle" fill="#45374b" font-family="Georgia,serif" font-size="15" font-style="italic">You make the ordinary</text>
+    <text x="590" y="739" text-anchor="middle" fill="#45374b" font-family="Georgia,serif" font-size="15" font-style="italic">feel a little magical.</text>
+    <text x="590" y="761" text-anchor="middle" fill="#45374b" font-family="Georgia,serif" font-size="15" font-style="italic">Your kindness brightens life.</text>
+    <text x="590" y="796" text-anchor="middle" fill="#734f69" font-family="Georgia,serif" font-size="18" font-style="italic">Yours always</text>
+  </g>
+
+  <g fill="#e9d8ec">
+    <path d="M600 235l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/>
+    <path d="M600 590l5 11 12 1-9 8 3 12-11-6-10 6 3-12-9-8 12-1z"/>
+  </g>
+  <text x="600" y="640" text-anchor="middle" fill="#d8c4df" font-family="Georgia,serif" font-size="12" letter-spacing="3">CONNECTED BY A THOUSAND LITTLE MOMENTS</text>
+</svg>

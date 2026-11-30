@@ -703,8 +703,93 @@ function updatePersonalizedText() {
 
   const finalNote = document.querySelector('[data-personal-note]');
   if (finalNote) {
-    finalNote.textContent = `To ${birthdayPerson.name}, thank you for every laugh, every little adventure, and always being there. Life is brighter with you in it. Love, Rimzy.`;
+    finalNote.textContent = `${birthdayPerson.name}, you have a gift for making people feel seen, loved, and completely themselves. I hope you know how special you are to me. Always your bestie, Rimzy.`;
   }
+}
+
+function initCardPalette() {
+  const cardImage = document.querySelector('.scrapbook-card-art');
+  const paletteButtons = document.querySelectorAll('[data-card-palette]');
+  const status = document.querySelector('[data-card-palette-status]');
+  const paletteNames = {
+    mocha: 'Warm Espresso & Mocha',
+    aubergine: 'Charcoal & Aubergine',
+    mahogany: 'Chocolate & Burgundy'
+  };
+  const paletteArtwork = {
+    mocha: 'images/scrapbook-birthday-card.svg?v=2#palette-mocha',
+    aubergine: 'images/scrapbook-birthday-card-aubergine.svg?v=2',
+    mahogany: 'images/scrapbook-birthday-card-mahogany.svg?v=3'
+  };
+  const palettePhotos = {
+    mocha: ['images/image1.jpg', 'images/goodtimes.jpg', 'images/besties.jpeg', 'images/image2.jpeg'],
+    aubergine: ['images/memory.jpeg', 'images/moments.jpeg', 'images/image3.jpeg', 'images/image5.jpg'],
+    mahogany: ['images/ethereal.jpg', 'images/warmth.jpg', 'images/image6.jpg', 'images/image4.jpeg']
+  };
+  const paletteStickers = {
+    mocha: [
+      'My favorite person',
+      'My laugh-out-loud buddy',
+      'My safe place',
+      'Keeper of my secrets',
+      'My built-in cheerleader',
+      'Adventure partner',
+      'My soul sister',
+      'Always in my corner'
+    ],
+    aubergine: [
+      'Light in every season',
+      'You make moments magic',
+      'My calm in every storm',
+      'Kindness like yours',
+      'Brighter days, thanks to you',
+      'My favorite constellation',
+      'A heart I can count on',
+      'Friends through every season'
+    ],
+    mahogany: [
+      'Golden-hour kind of magic',
+      'A smile worth a thousand miles',
+      'You make every day golden',
+      'My partner in mischief',
+      'The best kind of forever',
+      'Home is wherever you are',
+      'Memories made together',
+      'Our next great adventure'
+    ]
+  };
+  const paletteNotes = {
+    mocha: `${birthdayPerson.name}, you have a gift for making people feel seen, loved, and completely themselves. I hope you know how special you are to me. Always your bestie, Rimzy.`,
+    aubergine: `${birthdayPerson.name}, even the quietest moments become memories with you. Thank you for being my calm, my laughter, and my constant. Always your bestie, Rimzy.`,
+    mahogany: `${birthdayPerson.name}, life is brighter and every story is better with you by my side. Here's to all the memories still waiting for us. Always your bestie, Rimzy.`
+  };
+  if (!cardImage || !status) return;
+  const art = cardImage.closest('.scrapbook-art');
+  if (!art) return;
+  const photoImages = Array.from(art.querySelectorAll('.scrapbook-photo'));
+  const stickerElements = Array.from(art.querySelectorAll('.scrapbook-sticker'));
+  const personalNote = document.querySelector('[data-personal-note]');
+
+  paletteButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const palette = button.dataset.cardPalette;
+      if (!paletteNames[palette] || !paletteArtwork[palette] || !palettePhotos[palette] || !paletteStickers[palette] || !paletteNotes[palette]) return;
+
+      cardImage.src = paletteArtwork[palette];
+      art.dataset.cardDesign = palette;
+      palettePhotos[palette].forEach((src, index) => {
+        photoImages[index].src = src;
+      });
+      paletteStickers[palette].forEach((text, index) => {
+        stickerElements[index].textContent = text;
+      });
+      if (personalNote) personalNote.textContent = paletteNotes[palette];
+      paletteButtons.forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      status.textContent = `${paletteNames[palette]} selected.`;
+    });
+  });
 }
 
 function initPageSpecifics() {
@@ -716,6 +801,7 @@ function initPageSpecifics() {
   if (page === 'page5') initPoem();
   if (page === 'page6') {
     updatePersonalizedText();
+    initCardPalette();
     initQuotes();
     initFortune();
     initEasterEgg();

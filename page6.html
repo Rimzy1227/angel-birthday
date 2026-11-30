@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Final Surprise</title>
-    <link rel="stylesheet" href="css/style.css?v=compact2" />
+    <link rel="stylesheet" href="css/style.css?v=compact7" />
   </head>
   <body data-page="page6">
     <button class="music-toggle" type="button" aria-label="Toggle music">♫</button>
@@ -37,13 +37,37 @@
           <button class="primary-btn" type="button" data-final-reveal>Open It ✨</button>
           <div class="scrapbook-reveal" aria-live="polite">
             <div class="huge-title" data-birthday-name>Happy Birthday, Aamna!</div>
-            <div class="scrapbook-art">
-              <img class="scrapbook-card-art" src="images/scrapbook-birthday-card.svg" alt="Handmade scrapbook birthday card for Aamna from Rimzy, with friendship notes and four photos" />
-              <!-- Replace these four src paths with the photo files you want from the images folder. -->
-              <img class="scrapbook-photo scrapbook-photo--left" src="images/IMG-20201227-WA0035.jpg" alt="A favorite memory" />
-              <img class="scrapbook-photo scrapbook-photo--right" src="images/IMG-20200224-WA0003.jpg" alt="Another favorite memory" />
-              <img class="scrapbook-photo scrapbook-photo--mini-left" src="images/together.jpg" alt="A favorite photo of Aamna and Rimzy" />
-              <img class="scrapbook-photo scrapbook-photo--mini-right" src="images/Gemini_Generated_Image_xn9xx4xn9xx4xn9x.jpg" alt="A favorite portrait memory" />
+            <div class="card-palette-picker" role="group" aria-label="Choose a birthday card color">
+              <button class="card-palette-option" type="button" data-card-palette="mocha" aria-pressed="true">
+                <span class="card-palette-swatches card-palette-swatches--mocha" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Warm Espresso &amp; Mocha</span>
+              </button>
+              <button class="card-palette-option" type="button" data-card-palette="aubergine" aria-pressed="false">
+                <span class="card-palette-swatches card-palette-swatches--aubergine" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Charcoal &amp; Aubergine</span>
+              </button>
+              <button class="card-palette-option" type="button" data-card-palette="mahogany" aria-pressed="false">
+                <span class="card-palette-swatches card-palette-swatches--mahogany" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Chocolate &amp; Burgundy</span>
+              </button>
+            </div>
+            <p class="card-palette-status" data-card-palette-status aria-live="polite">Warm Espresso &amp; Mocha selected.</p>
+            <div class="scrapbook-art" data-card-design="mocha">
+              <img class="scrapbook-card-art" src="images/scrapbook-birthday-card.svg?v=2#palette-mocha" alt="Handmade scrapbook birthday card for Aamna from Rimzy, with friendship notes and four photos" />
+              <img class="scrapbook-photo scrapbook-photo--left" src="images/image1.jpg" alt="A favorite memory" />
+              <img class="scrapbook-photo scrapbook-photo--right" src="images/goodtimes.jpg" alt="Another favorite memory" />
+              <img class="scrapbook-photo scrapbook-photo--mini-left" src="images/besties.jpeg" alt="A favorite photo of Aamna" />
+              <img class="scrapbook-photo scrapbook-photo--mini-right" src="images/image2.jpeg" alt="A favorite portrait memory" />
+              <div class="scrapbook-sticker-layer" role="group" aria-label="Little things I love about you">
+                <span class="scrapbook-sticker">My favorite person</span>
+                <span class="scrapbook-sticker">My laugh-out-loud buddy</span>
+                <span class="scrapbook-sticker">My safe place</span>
+                <span class="scrapbook-sticker">Keeper of my secrets</span>
+                <span class="scrapbook-sticker">My built-in cheerleader</span>
+                <span class="scrapbook-sticker">Adventure partner</span>
+                <span class="scrapbook-sticker">My soul sister</span>
+                <span class="scrapbook-sticker">Always in my corner</span>
+              </div>
             </div>
             <p class="message" data-personal-note>To Angel, you are one of the most wonderful person I know.</p>
           </div>
@@ -63,6 +87,6 @@
 
     <div class="hidden-star" aria-label="Secret star" title="Try clicking 5 times"></div>
 
-    <script src="js/script.js?v=decorations5"></script>
+    <script src="js/script.js?v=decorations11"></script>
   </body>
 </html>

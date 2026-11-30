@@ -888,18 +888,18 @@ body[data-page="page6"] .quote-wall + .cta-row {
 }
 
 .scrapbook-photo {
-  position: absolute; z-index: 1; object-fit: cover; object-position: center;
+  position: absolute; z-index: 1; object-fit: cover; object-position: center 20%;
   border: 1px solid rgba(255,255,255,0.9); border-radius: 2px;
 }
 
 .scrapbook-photo--left {
   left: 7.667%; top: 29.556%; width: 19.833%; height: 31.444%;
-  transform: rotate(-3deg);
+  transform-origin: 50% 54.77%; transform: rotate(-3deg);
 }
 
 .scrapbook-photo--right {
   left: 72.5%; top: 29.556%; width: 19.833%; height: 31.444%;
-  transform: rotate(3deg);
+  transform-origin: 50% 54.77%; transform: rotate(3deg);
 }
 
 .scrapbook-photo--mini-left {
@@ -908,6 +908,138 @@ body[data-page="page6"] .quote-wall + .cta-row {
 
 .scrapbook-photo--mini-right {
   left: 63.75%; top: 73.333%; width: 13.333%; height: 15.556%;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--left,
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--right {
+  width: 21.667%; height: 28.889%;
+  border: 8px solid #d9c8df; border-radius: 50%; transform: none;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--left {
+  left: 14.167%; top: 38.444%;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--right {
+  left: 65%; top: 26.222%;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--mini-left {
+  left: 6.667%; top: 73.333%;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-photo--mini-right {
+  left: 80%; top: 73.333%;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--left,
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--right {
+  width: 20.833%; height: 33.333%; transform: none;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--left {
+  left: 26.25%; top: 27.778%;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--right {
+  left: 58.333%; top: 43.333%;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--mini-left {
+  left: 5.417%; top: 53.333%; width: 14.583%; height: 16.667%;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-photo--mini-right {
+  left: 82.5%; top: 26.111%; width: 12.5%; height: 15%;
+}
+
+.scrapbook-sticker-layer {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+}
+
+.scrapbook-sticker {
+  position: absolute; display: grid; place-items: center;
+  width: 15%; min-height: 4.5%; padding: 0.3em 0.5em;
+  border: 1.5px solid #cf907e; border-radius: 47% 53% 46% 54% / 54% 45% 55% 46%;
+  background: #fff3d9; color: #54383e; text-align: center;
+  font: 600 clamp(0.34rem, 1.25vw, 0.88rem)/1.08 "Segoe Print", "Comic Sans MS", cursive;
+  box-shadow: 0 2px 0 rgba(39, 20, 19, 0.35), inset 0 0 0 2px rgba(255,255,255,0.75);
+}
+
+.scrapbook-sticker::after {
+  content: ""; position: absolute; top: -4px; right: 7px; width: 7px; height: 7px;
+  border: 1px solid currentColor; border-radius: 50%; background: #f0c5b7;
+}
+
+.scrapbook-sticker:nth-child(1) { left: 4%; top: 72.3%; transform: rotate(-6deg); }
+.scrapbook-sticker:nth-child(2) { left: 34.5%; top: 24.5%; width: 13%; transform: rotate(5deg); }
+.scrapbook-sticker:nth-child(3) { left: 52%; top: 24.5%; width: 13%; transform: rotate(-4deg); }
+.scrapbook-sticker:nth-child(4) { left: 29.4%; top: 64%; width: 8%; transform: rotate(4deg); }
+.scrapbook-sticker:nth-child(5) { right: 29.4%; top: 64%; width: 8%; transform: rotate(-5deg); }
+.scrapbook-sticker:nth-child(6) { right: 4%; top: 72.3%; transform: rotate(5deg); }
+.scrapbook-sticker:nth-child(7) { left: 4%; top: 84%; transform: rotate(-4deg); }
+.scrapbook-sticker:nth-child(8) { right: 4%; top: 84%; transform: rotate(4deg); }
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker {
+  border-color: #b7a0c1; background: #efe5f2; color: #3e3047;
+}
+
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(1) { left: 4%; top: 25%; width: 12%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(2) { left: 43%; top: 25%; width: 12%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(3) { left: auto; right: 3.2%; top: 25%; width: 8%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(4) { left: 3.5%; top: 64%; width: 8.5%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(5) { left: auto; right: 3.5%; top: 58%; width: 8.5%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(6) { left: 21.8%; top: 75%; width: 13.5%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(7) { left: auto; right: 21.8%; top: 75%; width: 13.5%; }
+.scrapbook-art[data-card-design="aubergine"] .scrapbook-sticker:nth-child(8) { left: 44%; top: 63%; width: 12%; }
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker {
+  border-color: #bd8581; background: #f6e5d6; color: #4a252b;
+}
+
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(1) { left: 50%; top: 25%; width: 12%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(2) { left: 66%; top: 26%; width: 12%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(3) { left: auto; right: 4%; top: 45%; width: 14%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(4) { left: 4%; top: 72%; width: 16%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(5) { left: 6%; top: 83%; width: 15%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(6) { left: auto; right: 4%; top: 75%; width: 15%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(7) { left: auto; right: 34%; top: 78%; width: 12%; }
+.scrapbook-art[data-card-design="mahogany"] .scrapbook-sticker:nth-child(8) { left: auto; right: 4%; top: 58%; width: 14%; }
+
+.card-palette-picker {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem;
+  margin: 1.1rem auto 0.35rem;
+}
+
+.card-palette-option {
+  display: flex; align-items: center; gap: 0.55rem; min-height: 42px;
+  padding: 0.55rem 0.8rem; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px; color: var(--white); background: rgba(255,255,255,0.06);
+  font: inherit; font-size: 0.82rem; cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-palette-option:hover { transform: translateY(-2px); background: rgba(255,255,255,0.11); }
+.card-palette-option[aria-pressed="true"] { border-color: rgba(255,216,140,0.8); background: rgba(255,216,140,0.12); }
+.card-palette-option:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px; }
+
+.card-palette-swatches { display: inline-flex; gap: 2px; }
+.card-palette-swatches i { width: 11px; height: 18px; border: 1px solid rgba(255,255,255,0.28); }
+.card-palette-swatches i:first-child { border-radius: 5px 0 0 5px; }
+.card-palette-swatches i:last-child { border-radius: 0 5px 5px 0; }
+.card-palette-swatches--mocha i:nth-child(1) { background: #2a1b14; }
+.card-palette-swatches--mocha i:nth-child(2) { background: #3b261d; }
+.card-palette-swatches--mocha i:nth-child(3) { background: #5e3a32; }
+.card-palette-swatches--aubergine i:nth-child(1) { background: #1a171c; }
+.card-palette-swatches--aubergine i:nth-child(2) { background: #262229; }
+.card-palette-swatches--aubergine i:nth-child(3) { background: #3d293b; }
+.card-palette-swatches--mahogany i:nth-child(1) { background: #241417; }
+.card-palette-swatches--mahogany i:nth-child(2) { background: #331d20; }
+.card-palette-swatches--mahogany i:nth-child(3) { background: #542a32; }
+
+.card-palette-status {
+  min-height: 1.3em; margin: 0 auto 0.5rem; color: var(--text-soft);
+  font-size: 0.82rem; text-align: center;
 }
 
 .final-card > .kicker,
@@ -1046,6 +1178,9 @@ body[data-page="page6"] .quote-wall + .cta-row {
   .final-card { border-radius: 22px; padding: 1rem 0.75rem; }
   .final-card .huge-title { font-size: clamp(2rem, 11vw, 4.2rem); overflow-wrap: anywhere; }
   .scrapbook-art { margin-top: 1rem; margin-bottom: 1.2rem; border-radius: 8px; }
+  body[data-page="page6"] .final-card { width: calc(100% + 1rem); margin-left: -0.5rem; }
+  body[data-page="page6"] .scrapbook-reveal { width: calc(100% + 1rem); margin-left: -0.5rem; }
+  body[data-page="page6"] .scrapbook-art { width: 100%; }
   .balloon-fortune { bottom: max(0.8rem, env(safe-area-inset-bottom)); width: calc(100vw - 1.5rem); border-radius: 18px; padding: 0.8rem 1rem; font-size: 0.92rem; }
   .cake { width: min(88vw, 340px); transform-origin: center bottom; }
   .cake-plate { width: min(92vw, 370px); }

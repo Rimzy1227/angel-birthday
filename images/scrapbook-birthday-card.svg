@@ -1,11 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
   <title id="title">Aamna and Rimzy's best-friend birthday scrapbook</title>
   <desc id="desc">A handmade birthday scrapbook for Aamna from Rimzy, with four favorite photos, a layered pop-up heart, and a personal friendship note.</desc>
+  <style>
+    :root {
+      --cover-start: #2a1b14;
+      --cover-mid: #3b261d;
+      --cover-end: #5e3a32;
+      --cover-check: #5e3a32;
+      --cover-stitch: #d7aa83;
+    }
+    :root:has(#palette-aubergine:target) {
+      --cover-start: #1a171c;
+      --cover-mid: #262229;
+      --cover-end: #3d293b;
+      --cover-check: #3d293b;
+      --cover-stitch: #a68a9c;
+    }
+    :root:has(#palette-mahogany:target) {
+      --cover-start: #241417;
+      --cover-mid: #331d20;
+      --cover-end: #542a32;
+      --cover-check: #542a32;
+      --cover-stitch: #bc8581;
+    }
+    .cover-start { stop-color: var(--cover-start); }
+    .cover-mid { stop-color: var(--cover-mid); }
+    .cover-end { stop-color: var(--cover-end); }
+    .cover-check { fill: var(--cover-check); }
+    .cover-stitch { stroke: var(--cover-stitch); }
+  </style>
   <defs>
     <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#254e59"/>
-      <stop offset=".52" stop-color="#183640"/>
-      <stop offset="1" stop-color="#4d3447"/>
+      <stop class="cover-start" offset="0" stop-color="#2a1b14"/>
+      <stop class="cover-mid" offset=".52" stop-color="#3b261d"/>
+      <stop class="cover-end" offset="1" stop-color="#5e3a32"/>
     </linearGradient>
     <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
       <stop stop-color="#d88c74"/><stop offset=".5" stop-color="#f1c985"/><stop offset="1" stop-color="#d88c74"/>
@@ -18,15 +46,21 @@
       <path d="M1 4h3m8 7h4M5 16h2" stroke="#c7aa83" stroke-opacity=".28" stroke-width="1"/>
       <circle cx="14" cy="3" r=".7" fill="#a77b61" opacity=".22"/>
     </pattern>
-    <pattern id="covergrain" width="22" height="22" patternUnits="userSpaceOnUse">
-      <rect width="22" height="22" fill="url(#cover)"/>
-      <circle cx="4" cy="6" r=".8" fill="#fff" opacity=".09"/>
-      <circle cx="17" cy="16" r=".7" fill="#f2d89f" opacity=".12"/>
+    <pattern id="covergrain" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect width="44" height="44" fill="url(#cover)"/>
+      <rect class="cover-check" x="22" width="22" height="22" opacity=".32"/>
+      <rect class="cover-check" y="22" width="22" height="22" opacity=".32"/>
+      <path class="cover-stitch" d="M0 0h44M0 0v44M22 0v44M0 22h44" fill="none" stroke-opacity=".28" stroke-width=".7" stroke-dasharray="2 3"/>
+      <circle cx="5" cy="5" r=".8" fill="#fff" opacity=".08"/>
+      <circle cx="39" cy="39" r=".8" fill="#fff" opacity=".08"/>
     </pattern>
     <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
       <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#10121b" flood-opacity=".34"/>
     </filter>
   </defs>
+  <g id="palette-mocha"/>
+  <g id="palette-aubergine"/>
+  <g id="palette-mahogany"/>
 
   <rect width="1200" height="900" rx="34" fill="#dfc9aa"/>
   <rect x="15" y="15" width="1170" height="870" rx="30" fill="url(#papergrain)"/>
@@ -62,7 +96,7 @@
     <path d="M600 293c-39-61-137-48-151 30-17 94 91 173 151 213 60-40 168-119 151-213-14-78-112-91-151-30z" fill="#102d37" stroke="#f2cc82" stroke-width="11" stroke-linejoin="round" transform="translate(0 11)"/>
     <path d="M600 293c-39-61-137-48-151 30-17 94 91 173 151 213 60-40 168-119 151-213-14-78-112-91-151-30z" fill="url(#heart)" stroke="#fff0cf" stroke-width="4" stroke-linejoin="round"/>
     <path d="M486 343c10-35 42-51 73-36" fill="none" stroke="#ffd6c9" stroke-width="7" stroke-linecap="round" opacity=".72"/>
-    <text x="600" y="380" text-anchor="middle" fill="#fff8ed" font-family="Georgia,serif" font-size="24" font-style="italic">A + R</text>
+    <text x="600" y="381" text-anchor="middle" fill="#fff8ed" font-family="'Segoe Script','Lucida Handwriting',cursive" font-size="27" font-style="italic">Aamna &amp; Rimzy</text>
     <path d="M530 398h140" stroke="#f7d8a0" stroke-opacity=".8" stroke-width="2"/>
     <text x="600" y="435" text-anchor="middle" fill="#fff8ed" font-family="Georgia,serif" font-size="25" font-weight="bold">BESTIES</text>
     <text x="600" y="464" text-anchor="middle" fill="#ffe3c3" font-family="Georgia,serif" font-size="16" letter-spacing="2">FOR LIFE</text>
@@ -88,7 +122,7 @@
     <text x="590" y="717" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">Thank you for every laugh,</text>
     <text x="590" y="739" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">every adventure, big or small.</text>
     <text x="590" y="761" text-anchor="middle" fill="#375c62" font-family="Georgia,serif" font-size="15" font-style="italic">Life is brighter with you in it.</text>
-    <text x="590" y="796" text-anchor="middle" fill="#a45162" font-family="Georgia,serif" font-size="18" font-style="italic">Love, Rimzy</text>
+    <text x="590" y="796" text-anchor="middle" fill="#a45162" font-family="Georgia,serif" font-size="18" font-style="italic">Yours always</text>
   </g>
 
   <g fill="none" stroke="#f2cc82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
