@@ -1,9 +1,12 @@
 :root {
+  color-scheme: dark;
   --bg-1: #090b1a;
   --bg-2: #17162d;
   --bg-3: #2d1c42;
   --panel: rgba(17, 18, 36, 0.7);
   --panel-strong: rgba(18, 16, 31, 0.88);
+  --surface-glass: rgba(12, 15, 28, 0.56);
+  --surface-border: rgba(255, 255, 255, 0.11);
   --card: rgba(255, 255, 255, 0.06);
   --white: #f7f5ff;
   --lavender: #d9c7ff;
@@ -15,6 +18,21 @@
   --green: #a6f0c7;
   --text-soft: rgba(255, 255, 255, 0.78);
   --shadow: 0 30px 70px rgba(0, 0, 0, 0.32);
+  --ambient-primary: rgba(154, 102, 255, 0.3);
+  --ambient-secondary: rgba(255, 185, 214, 0.18);
+  --page-orb-left: rgba(177, 122, 255, 0.35);
+  --page-orb-right: rgba(255, 170, 214, 0.18);
+  --page4-start: #101326;
+  --page4-mid: #211b3d;
+  --page4-end: #3b2345;
+  --page4-glow-pink: rgba(255, 177, 211, 0.24);
+  --page4-glow-cyan: rgba(159, 231, 255, 0.18);
+  --page4-glow-gold: rgba(247, 216, 140, 0.12);
+  --page5-start: #11152b;
+  --page5-mid: #241d3d;
+  --page5-end: #3b2448;
+  --page5-glow-pink: rgba(255, 207, 232, 0.2);
+  --page5-glow-cyan: rgba(159, 231, 255, 0.14);
   --radius: 26px;
   --max-width: 1160px;
   --page-height: calc(100vh - 80px);
@@ -31,8 +49,8 @@ body {
   min-height: 100vh;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background:
-    radial-gradient(circle at top, rgba(154, 102, 255, 0.3), transparent 28%),
-    radial-gradient(circle at bottom, rgba(255, 185, 214, 0.18), transparent 30%),
+    radial-gradient(circle at top, var(--ambient-primary), transparent 28%),
+    radial-gradient(circle at bottom, var(--ambient-secondary), transparent 30%),
     linear-gradient(135deg, var(--bg-1), var(--bg-2) 30%, var(--bg-3));
   color: var(--white);
   overflow-x: hidden;
@@ -48,17 +66,17 @@ body::before {
 
 body[data-page="page5"] {
   background:
-    radial-gradient(circle at 15% 18%, rgba(255, 207, 232, 0.2), transparent 23%),
-    radial-gradient(circle at 86% 76%, rgba(159, 231, 255, 0.14), transparent 24%),
-    linear-gradient(135deg, #11152b, #241d3d 48%, #3b2448);
+    radial-gradient(circle at 15% 18%, var(--page5-glow-pink), transparent 23%),
+    radial-gradient(circle at 86% 76%, var(--page5-glow-cyan), transparent 24%),
+    linear-gradient(135deg, var(--page5-start), var(--page5-mid) 48%, var(--page5-end));
 }
 
 body[data-page="page4"] {
   background:
-    radial-gradient(circle at 12% 20%, rgba(255, 177, 211, 0.24), transparent 22%),
-    radial-gradient(circle at 88% 28%, rgba(159, 231, 255, 0.18), transparent 24%),
-    radial-gradient(circle at 50% 100%, rgba(247, 216, 140, 0.12), transparent 28%),
-    linear-gradient(135deg, #101326, #211b3d 48%, #3b2345);
+    radial-gradient(circle at 12% 20%, var(--page4-glow-pink), transparent 22%),
+    radial-gradient(circle at 88% 28%, var(--page4-glow-cyan), transparent 24%),
+    radial-gradient(circle at 50% 100%, var(--page4-glow-gold), transparent 28%),
+    linear-gradient(135deg, var(--page4-start), var(--page4-mid) 48%, var(--page4-end));
 }
 
 body[data-page="page3"] {
@@ -107,12 +125,12 @@ button, a { touch-action: manipulation; }
 
 .page-shell::before {
   top: 5%; left: -80px;
-  background: rgba(177, 122, 255, 0.35);
+  background: var(--page-orb-left);
 }
 
 .page-shell::after {
   right: -80px; bottom: 10%;
-  background: rgba(255, 170, 214, 0.18);
+  background: var(--page-orb-right);
 }
 
 .container {
@@ -190,8 +208,8 @@ button, a { touch-action: manipulation; }
 .final-card,
 .special-card,
 .poem-box, .fortune-box {
-  background: rgba(12, 15, 28, 0.56);
-  border: 1px solid rgba(255,255,255,0.11);
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-border);
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -379,7 +397,7 @@ body[data-page="page3"] .floating-balloons { z-index: 3; }
 }
 
 .cake {
-  position: relative; z-index: 3; width: min(70vw, 340px); height: 270px; cursor: pointer; user-select: none;
+  position: relative; z-index: 3; width: min(78vw, 360px); height: 280px; cursor: pointer; user-select: none;
   transition: transform 0.25s ease, filter 0.25s ease; outline: none;
 }
 
@@ -411,39 +429,43 @@ body[data-page="page3"] .floating-balloons { z-index: 3; }
 .cake-banner b { font-size: 1.15em; color: #fff0a7; }
 
 .cake-base {
-  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 70%; height: 96px;
-  background: linear-gradient(180deg, #fff0f7 0 16%, #e99ac5 17% 27%, #a94778 28% 34%, #6a294d 35% 100%);
-  border: 2px solid rgba(255,235,207,0.72); border-radius: 14px 14px 22px 22px;
-  box-shadow: inset 0 -12px 0 rgba(37, 10, 31, 0.22), 0 18px 28px rgba(255, 169, 208, 0.28);
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 76%; height: 98px;
+  background:
+    radial-gradient(ellipse at 18% 66%, rgba(255, 225, 194, 0.72) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 82% 78%, rgba(255, 225, 194, 0.62) 0 2px, transparent 3px),
+    linear-gradient(180deg, #fff4e8 0 12%, #d7a665 13% 17%, #7a354d 18% 30%, #54263e 31% 100%);
+  border: 2px solid rgba(255, 228, 190, 0.82); border-radius: 16px 16px 25px 25px;
+  box-shadow: inset 0 -13px 0 rgba(33, 13, 30, 0.24), inset 0 1px 0 rgba(255,255,255,0.8), 0 16px 28px rgba(16, 8, 24, 0.28);
 }
 
 .cake-base::before, .cake-middle::before, .cake-top::before {
-  content: ""; position: absolute; left: -2px; right: -2px; top: -5px; height: 22px; border-radius: 50%;
-  background: #fff8fc; box-shadow: 25px 7px 0 -2px #fff8fc, 62px 3px 0 -3px #fff8fc, 101px 8px 0 -1px #fff8fc, 142px 3px 0 -3px #fff8fc;
+  content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 19px; border-radius: 50%;
+  background: linear-gradient(180deg, #fffdf7, #f8e9dc); box-shadow: inset 0 -2px 0 rgba(211, 159, 128, 0.22);
 }
 
 .cake-base::after, .cake-middle::after, .cake-top::after {
-  content: ""; position: absolute; top: 5px; left: 17%; width: 9px; height: 27px; border-radius: 0 0 10px 10px; background: #fff8fc;
-  box-shadow: 68px 5px 0 1px #fff8fc, 135px -1px 0 -1px #fff8fc;
-  animation: dripWobble 3.2s ease-in-out infinite alternate;
+  content: ""; position: absolute; top: 5px; left: 18%; width: 9px; height: 20px; border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #fffdf7, #f8e9dc);
+  box-shadow: 48px 4px 0 -1px #fffaf3, 96px -1px 0 0 #fffaf3;
 }
 
 .cake-middle {
-  position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); width: 60%; height: 62px; border-radius: 12px;
-  background: linear-gradient(180deg, #fffdf0 0 20%, #f7d98b 21% 34%, #b87835 35% 42%, #8c4a2d 43% 100%);
-  border: 2px solid rgba(255,241,197,0.72); box-shadow: inset 0 -8px 0 rgba(86, 35, 18, 0.18);
+  position: absolute; bottom: 122px; left: 50%; transform: translateX(-50%); width: 65%; height: 64px; border-radius: 14px;
+  background: linear-gradient(180deg, #fff7ec 0 18%, #d7a665 19% 23%, #c47b58 24% 31%, #8a493e 32% 100%);
+  border: 2px solid rgba(255, 230, 199, 0.86); box-shadow: inset 0 -8px 0 rgba(61, 25, 30, 0.2), 0 5px 12px rgba(36, 15, 29, 0.18);
 }
 
 .cake-top {
-  position: absolute; bottom: 178px; left: 50%; transform: translateX(-50%); width: 49%; height: 48px; border-radius: 13px;
-  background: linear-gradient(180deg, #fffefa 0 42%, #f3cce1 43% 72%, #c76d9c 73% 100%); border: 2px solid rgba(255,255,255,0.7);
-  box-shadow: inset 0 -9px 0 rgba(148, 59, 104, 0.16), 0 7px 16px rgba(255, 195, 235, 0.2);
+  position: absolute; bottom: 181px; left: 50%; transform: translateX(-50%); width: 53%; height: 48px; border-radius: 14px;
+  background: linear-gradient(180deg, #fff9f0 0 30%, #f0c4ca 31% 70%, #bd6b79 71% 100%);
+  border: 2px solid rgba(255, 237, 215, 0.9);
+  box-shadow: inset 0 -8px 0 rgba(111, 42, 57, 0.14), 0 7px 14px rgba(37, 15, 28, 0.2);
 }
 
 .candle {
-  position: absolute; z-index: 3; bottom: 218px; width: 11px; height: 37px;
-  background: repeating-linear-gradient(135deg, #fff8c8 0 7px, #f39bc8 8px 13px);
-  border: 1px solid rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 0 20px rgba(247,216,140,0.7);
+  position: absolute; z-index: 3; bottom: 222px; width: 12px; height: 37px;
+  background: repeating-linear-gradient(135deg, #fff6dc 0 7px, #d98c8e 8px 13px);
+  border: 1px solid rgba(255, 247, 225, 0.9); border-radius: 7px; box-shadow: 0 2px 6px rgba(65, 27, 38, 0.24);
 }
 
 .candle::before {
@@ -469,21 +491,23 @@ body[data-page="page3"] .floating-balloons { z-index: 3; }
 .candle.off .smoke { animation: smokeWisp 1.25s ease-out forwards; }
 
 .cake-sprinkles {
-  position: absolute; z-index: 4; left: 26%; bottom: 51px; width: 48%; height: 43px;
-  background: radial-gradient(circle at 10% 38%, #fff 0 3px, transparent 4px),
-    radial-gradient(circle at 30% 72%, #a7d1ff 0 3px, transparent 4px),
-    radial-gradient(circle at 50% 35%, #d7c4ff 0 3px, transparent 4px),
-    radial-gradient(circle at 72% 70%, #ffe39b 0 3px, transparent 4px),
-    radial-gradient(circle at 90% 35%, #fff 0 3px, transparent 4px);
+  position: absolute; z-index: 4; left: 20%; bottom: 49px; width: 60%; height: 43px;
+  background:
+    radial-gradient(circle at 9% 38%, #f6d697 0 2px, transparent 3px),
+    radial-gradient(circle at 24% 72%, #f4c2b5 0 2px, transparent 3px),
+    radial-gradient(circle at 42% 34%, #f6d697 0 2px, transparent 3px),
+    radial-gradient(circle at 59% 68%, #f4c2b5 0 2px, transparent 3px),
+    radial-gradient(circle at 77% 36%, #f6d697 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 70%, #f4c2b5 0 2px, transparent 3px);
   pointer-events: none;
 }
 
 .cake-garnish { position: absolute; z-index: 5; inset: 0; pointer-events: none; }
 
 .berry {
-  position: absolute; bottom: 173px; width: 17px; height: 17px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 25%, #ffd2e5 0 8%, #e63e72 20% 60%, #7b123e 100%);
-  box-shadow: 0 3px 6px rgba(61, 10, 35, 0.32);
+  position: absolute; bottom: 176px; width: 17px; height: 17px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #ffe8d9 0 8%, #d74468 20% 60%, #781d40 100%);
+  box-shadow: 0 3px 6px rgba(61, 10, 35, 0.32), inset -2px -2px 4px rgba(65, 12, 38, 0.3);
 }
 
 .berry::after { content: ""; position: absolute; left: 6px; top: -6px; width: 7px; height: 7px; background: #72ae6d; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
@@ -491,8 +515,8 @@ body[data-page="page3"] .floating-balloons { z-index: 3; }
 .berry-two { left: 55%; transform: scale(0.84) rotate(10deg); }
 
 .pearl {
-  position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #f6c5dc 45%, #b9699b 100%);
-  box-shadow: 0 2px 4px rgba(80, 19, 52, 0.28);
+  position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff9e9, #eac994 48%, #9d694f 100%);
+  box-shadow: 0 2px 4px rgba(80, 19, 52, 0.28), 0 0 5px rgba(255, 225, 185, 0.26);
 }
 
 .pearl-one { left: 30%; bottom: 92px; }.pearl-two { left: 36%; bottom: 86px; }.pearl-three { left: 47%; bottom: 94px; }
@@ -786,7 +810,7 @@ body[data-page="page3"] .floating-balloons { z-index: 3; }
 }
 
 .poem-box::after {
-  content: "✦  ·  ✧     ·  ✦     ·  ✧"; position: absolute; z-index: -1; right: 1.5rem; bottom: 1.1rem;
+  content: "\2726  \00B7  \2727     \00B7  \2726     \00B7  \2727"; position: absolute; z-index: -1; right: 1.5rem; bottom: 1.1rem;
   color: rgba(255, 218, 150, 0.62); font-size: 1.1rem; letter-spacing: 0.32rem; transform: rotate(-8deg);
 }
 
@@ -1266,4 +1290,96 @@ body[data-page="page6"] .quote-wall + .cta-row {
 
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   .memory-cylinder .photo-card { transition: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-1: #070b14;
+    --bg-2: #101725;
+    --bg-3: #1d2334;
+    --panel: rgba(11, 17, 29, 0.9);
+    --panel-strong: rgba(7, 12, 22, 0.96);
+    --surface-glass: rgba(13, 19, 32, 0.86);
+    --surface-border: rgba(192, 207, 231, 0.19);
+    --card: rgba(213, 224, 242, 0.065);
+    --white: #f2f4fa;
+    --lavender: #cbd1ed;
+    --purple: #9788d1;
+    --pink: #d3a2bc;
+    --gold: #e7cc8d;
+    --rose: #d993b2;
+    --cyan: #a3d0dc;
+    --green: #a9d8bd;
+    --text-soft: rgba(235, 239, 247, 0.84);
+    --shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
+    --ambient-primary: rgba(129, 125, 190, 0.17);
+    --ambient-secondary: rgba(176, 128, 157, 0.12);
+    --page-orb-left: rgba(136, 126, 187, 0.2);
+    --page-orb-right: rgba(171, 126, 155, 0.12);
+    --page4-start: #0b111c;
+    --page4-mid: #151d2b;
+    --page4-end: #242337;
+    --page4-glow-pink: rgba(184, 128, 157, 0.14);
+    --page4-glow-cyan: rgba(113, 157, 169, 0.12);
+    --page4-glow-gold: rgba(174, 148, 97, 0.08);
+    --page5-start: #0b121e;
+    --page5-mid: #151e2d;
+    --page5-end: #242438;
+    --page5-glow-pink: rgba(183, 132, 160, 0.13);
+    --page5-glow-cyan: rgba(114, 157, 170, 0.11);
+  }
+
+  .hero-panel,
+  .glass-card,
+  .photo-card,
+  .memory-note,
+  .quote-card,
+  .final-card,
+  .special-card,
+  .poem-box,
+  .fortune-box {
+    background-color: var(--surface-glass);
+    border-color: var(--surface-border);
+  }
+
+  .poem-box {
+    background: linear-gradient(145deg, var(--panel), var(--panel-strong));
+  }
+
+  .appreciation-gallery .special-card {
+    border-color: var(--surface-border);
+  }
+
+  .appreciation-gallery .card-smile {
+    background-image: linear-gradient(135deg, rgba(159, 111, 143, 0.36), rgba(22, 27, 42, 0.94));
+  }
+
+  .appreciation-gallery .card-energy {
+    background-image: linear-gradient(135deg, rgba(152, 126, 78, 0.34), rgba(24, 29, 43, 0.94));
+  }
+
+  .appreciation-gallery .card-kindness {
+    background-image: linear-gradient(135deg, rgba(108, 145, 130, 0.32), rgba(22, 30, 40, 0.94));
+  }
+
+  .appreciation-gallery .card-personality {
+    background-image: linear-gradient(135deg, rgba(125, 112, 163, 0.36), rgba(24, 27, 43, 0.94));
+  }
+
+  .appreciation-gallery .card-memories {
+    background-image: linear-gradient(135deg, rgba(154, 111, 143, 0.34), rgba(28, 25, 42, 0.94));
+  }
+
+  .appreciation-gallery .card-you {
+    background-image: linear-gradient(135deg, rgba(155, 126, 78, 0.34), rgba(26, 28, 42, 0.94));
+  }
+
+  .appreciation-gallery .special-card::after {
+    background: radial-gradient(circle at 50% 15%, rgba(233, 239, 248, 0.12), transparent 28%), linear-gradient(180deg, transparent 22%, rgba(5, 9, 17, 0.84) 100%);
+  }
+
+  .special-card.open .reveal {
+    background: rgba(8, 13, 23, 0.82);
+    border-color: var(--surface-border);
+  }
 }
